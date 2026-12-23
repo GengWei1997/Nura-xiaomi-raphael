@@ -8,7 +8,7 @@ folders_to_remove=(
 )
 
 # 要复制的源文件夹和目标路径
-source_dir="/home/gw/raphael/raphael-Nura"
+source_dir="/home/gw/文档/GitHub/Nura-xiaomi-raphael"
 target_dir="/home/gw/.local/var/pmbootstrap/cache_git/pmaports/device/testing"
 
 folders_to_copy=(

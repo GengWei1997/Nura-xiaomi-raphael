@@ -2,7 +2,7 @@
 # Kernel config based on: arch/arm64/configs/defconfig
 maintainer="GengWei1997 <gw19970326@gmail.com>"
 pkgname=linux-xiaomi-raphael
-pkgver=7.3
+pkgver=7.4
 pkgrel=0
 pkgdesc="Mainline Linux for the Xiaomi Redmi K20 Pro"
 arch="aarch64"
@@ -17,6 +17,11 @@ options="!strip !check !tracedeps
 makedepends="
 	bison
 	clang
+	rust
+	rust-bindgen
+	rust-src
+	rustfmt
+	clang-libclang
 	elfutils-dev
 	findutils
 	flex
@@ -46,7 +51,7 @@ makedepends="
 # inputs to that command, which reads them from this aport, not something the
 # build itself needs.
 _defconfig="defconfig"
-_commit="8611da353242a435dacb39444c8d5912eac1d27b"
+_commit="d7b78c310a483cc6cfe061b90bbab41c277c9b83"
 source="
 	config-$_flavor.$arch
 	$pkgname-$_commit.tar.gz::$url/archive/$_commit.tar.gz
@@ -99,6 +104,6 @@ package() {
 }
 
 sha512sums="
-9a3e40443a59e83d664c47d6bd18fae20678d6409645e479b208842b362d800179294593419d224a88a9472dc94167a0e50fa437af52e12e9d195924dd2a578c  config-xiaomi-raphael.aarch64
-e56a9084ab3806bd015b31c8c2e8968a740c8fe028921a19f03b1aca2169d10354593d22a5792ec502156414e8c8e20beaaca8f0c4c24447e4404dd6050a8fa9  linux-xiaomi-raphael-8611da353242a435dacb39444c8d5912eac1d27b.tar.gz
+9a6f85da2eec0eb5dad97694b4c3a7a4ffebf1f573de5f1900b28a32ac29116b7bacc286f84a0c9c15644f8d257694a2b5c4cef8ab4c831f9b760cd2044f4145  config-xiaomi-raphael.aarch64
+bb19acc24be9f623230d7131101de4ca4f17b5f395e3fd63e67229bd7b9cbc09415f598d260d778cf2f777798bc2ed90457a6b6ead3f56131ec20828a08396c5  linux-xiaomi-raphael-d7b78c310a483cc6cfe061b90bbab41c277c9b83.tar.gz
 "
